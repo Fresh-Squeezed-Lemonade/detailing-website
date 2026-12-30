@@ -3,49 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jordan Clark's Car Detailing | Provo, Orem &amp; Lindon Area</title>
-  <meta name="description" content="Jordan Clark's car detailing, located around the Provo, Orem and Lindon, Utah area. Bring your car to me for a thorough exterior, interior, or full detail. Book online today." />
+  <title>Clark's Details | Professional Auto Detailing</title>
+  <meta name="description" content="Clark's Details. Bring your car to me for a thorough exterior, interior, or full detail. Book online today." />
 
   <!-- Local SEO -->
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://fresh-squeezed-lemonade.github.io/detailing-website/" />
 
-  <!-- Icons -->
-  <link rel="icon" href="favicon.ico" sizes="48x48" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-
   <!-- Open Graph -->
   <meta property="og:type"        content="website" />
   <meta property="og:url"         content="https://fresh-squeezed-lemonade.github.io/detailing-website/" />
-  <meta property="og:title"       content="Jordan Clark's Car Detailing" />
-  <meta property="og:description" content="Car detailing around the Provo, Orem and Lindon area. Bring your car to me for a thorough exterior, interior, or full detail." />
-  <meta property="og:image"       content="https://fresh-squeezed-lemonade.github.io/detailing-website/images/og-image.png" />
-  <meta property="og:image:width"  content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt"    content="Jordan Clark's Car Detailing — around Provo, Orem and Lindon" />
-  <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:image"       content="https://fresh-squeezed-lemonade.github.io/detailing-website/images/og-image.png" />
+  <meta property="og:title"       content="Clark's Details" />
+  <meta property="og:description" content="Professional car detailing. Bring your car to me for a thorough exterior, interior, or full detail." />
 
   <!-- Structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "name": "Jordan Clark's Car Detailing",
-    "description": "Car detailing around the Provo, Orem and Lindon area. Bring your car to me for a thorough exterior, interior, or full detail.",
+    "name": "Clark's Details",
+    "description": "Professional car detailing. Bring your car to me for a thorough exterior, interior, or full detail.",
     "url": "https://fresh-squeezed-lemonade.github.io/detailing-website/",
     "email": "122otoj@gmail.com",
-    "priceRange": "$50–$130",
+    "priceRange": "$30–$130",
     "bookingURL": "https://cal.com/jordan-clark-bufuf0",
-    "areaServed": [
-      { "@type": "City", "name": "Provo" },
-      { "@type": "City", "name": "Orem" },
-      { "@type": "City", "name": "Lindon" }
-    ],
+    "areaServed": { "@type": "State", "name": "Utah" },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Car Detailing Services",
       "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior Vacuum Only" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": "30", "maxPrice": "50", "priceCurrency": "USD" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Exterior Detail" }, "price": "50",  "priceCurrency": "USD" },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior Detail" }, "price": "100", "priceCurrency": "USD" },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full Detail"     }, "price": "130", "priceCurrency": "USD" }
@@ -74,7 +61,7 @@
   <nav class="nav" id="nav">
     <div class="nav__inner container">
       <a href="#" class="nav__logo">
-        Jordan Clark<span class="logo-dot">.</span>
+        Clark's Details<span class="logo-dot">.</span>
       </a>
       <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -93,7 +80,7 @@
   <header class="hero" id="home">
     <div class="hero__overlay" aria-hidden="true"></div>
     <div class="container hero__content">
-      <p class="hero__eyebrow">Car Detailing · Around Provo, Orem &amp; Lindon</p>
+      <p class="hero__eyebrow">Professional Car Detailing · Bring Your Car to Me</p>
       <h1 class="hero__headline">
         Your Car Deserves<br />
         <span class="hero__accent">Better.</span>
@@ -251,6 +238,23 @@
         <a href="#contact" class="btn btn--primary">Ask About Full Detail</a>
       </div>
 
+      <article class="vacuum-card">
+        <div class="vacuum-card__info">
+          <p class="vacuum-card__eyebrow">Interior Option</p>
+          <h3 class="vacuum-card__title">Vacuum Only</h3>
+          <p class="vacuum-card__desc">Just need the dirt and crumbs gone? A simple interior vacuum with no wipe-down or deep cleaning. Quick, affordable, and a good fit for winter.</p>
+          <ul class="vacuum-card__list">
+            <li>Seats &amp; floors</li>
+            <li>Floor mats</li>
+            <li>Trunk</li>
+          </ul>
+        </div>
+        <div class="vacuum-card__cta">
+          <div class="vacuum-card__price">$30–$50 <span>depends on vehicle</span></div>
+          <a href="#contact" class="btn btn--primary">Ask About Vacuum Only</a>
+        </div>
+      </article>
+
       <div class="addon-banner">
         <div>
           <strong>Additional Charge — Excessive Dirt, Debris &amp; Pet Hair</strong>
@@ -271,13 +275,20 @@
         <p class="section-desc">Honest feedback from people whose cars I've detailed.</p>
       </div>
 
-      <div class="reviews__summary" id="reviewsSummary" aria-live="polite"></div>
-      <div class="reviews__wrap">
-        <button type="button" class="reviews__arrow" id="reviewsPrev" aria-label="Previous reviews" hidden>&#8249;</button>
-        <div class="reviews__scroller" id="reviewsList" tabindex="0" aria-label="Customer reviews">
-          <p class="review-empty">No reviews yet.</p>
-        </div>
-        <button type="button" class="reviews__arrow" id="reviewsNext" aria-label="Next reviews" hidden>&#8250;</button>
+      <div class="reviews__grid">
+        <p class="review-empty">No reviews yet.</p>
+
+        <!--
+          TO ADD A REVIEW: copy the block below, paste it right here (above this comment),
+          and fill in the customer's real words. Only add reviews customers actually sent you.
+          The "No reviews yet" message hides itself automatically once one is added.
+
+        <blockquote class="review-card">
+          <div class="review-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-card__text">Paste the customer's review here.</p>
+          <footer class="review-card__author">First name L. · Full Detail</footer>
+        </blockquote>
+        -->
       </div>
 
       <p class="review-invite">If I've detailed your car, I'd love to hear how it went. You can leave one below.</p>
@@ -318,7 +329,7 @@
         </div>
 
         <button type="submit" class="btn btn--primary" id="reviewSubmit">Submit Review</button>
-        <div class="contact-form__success" id="reviewSuccess" role="status" hidden>
+        <div class="contact-form__success" id="reviewSuccess" hidden>
           ✓ Thank you! Your review was sent to me directly.
         </div>
       </form>
@@ -335,10 +346,10 @@
         <ul class="contact__points">
           <li>Describe your car and what you'd like done</li>
           <li>I'll reply with a price and available times</li>
-          <li>Bring your car to me — I'm located around the Provo, Orem &amp; Lindon area</li>
+          <li>Bring your car to me and I'll take it from there</li>
         </ul>
         <p class="contact__alt">Prefer email? Reach me at<br />
-          <a class="contact__email">122otoj@gmail.com</a>
+          <a class="contact__email" href="mailto:122otoj@gmail.com">122otoj@gmail.com</a>
         </p>
       </div>
       <form class="contact-form" id="contactForm">
@@ -389,7 +400,7 @@
           width="100%"
           height="700"
           frameborder="0"
-          title="Book a detail with Jordan Clark's Car Detailing"
+          title="Book a detail with Clark's Details"
           loading="lazy"
           class="booking__iframe"
         ></iframe>
@@ -405,9 +416,9 @@
   <footer class="footer">
     <div class="container footer__inner">
       <a href="#" class="nav__logo">
-        Jordan Clark<span class="logo-dot">.</span>
+        Clark's Details<span class="logo-dot">.</span>
       </a>
-      <p class="footer__tagline">Car Detailing · Around Provo, Orem &amp; Lindon · Bring Your Car to Me</p>
+      <p class="footer__tagline">Professional Car Detailing · Bring Your Car to Me</p>
       <a href="#booking" class="btn btn--ghost footer__book">Book Online</a>
       <nav class="footer__links" aria-label="Footer navigation">
         <a href="#gallery">Results</a>
@@ -416,7 +427,7 @@
         <a href="#contact">Contact</a>
         <a href="#booking">Book Online</a>
       </nav>
-      <p class="footer__copy">&copy; <span id="year"></span> Jordan Clark's Car Detailing. All rights reserved.</p>
+      <p class="footer__copy">&copy; <span id="year"></span> Clark's Details. All rights reserved.</p>
     </div>
   </footer>
 

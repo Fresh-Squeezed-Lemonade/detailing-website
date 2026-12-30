@@ -27,7 +27,7 @@ window.REVIEWS = [
   },
 
   {
-    name: "Truman C.",
+    name: "Truman",
     review: "I have to say for my first ever detail on my car. I was beyond impressed. Just sitting in my car it felt like brand new. The exterior and the interior were handled carefully and expertly. Absolutely wonderful experience/service would highly recommend!",
     rating: 5,
     active: true,

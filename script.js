@@ -1,12 +1,11 @@
 /* =========================================================
-   Jordan Clark's Car Detailing — script.js
+   Clark's Details — script.js
    • Sticky nav scroll behaviour
    • Mobile nav toggle (with focus return + outside-click close)
    • Smooth scroll via CSS scroll-margin-top (JS only closes mobile menu)
    • Footer year
    • Contact form (EmailJS — no email app required)
    • Lightbox (focus trap, debounced transitions, touch swipe)
-   • Reviews strip (reads reviews.js) + review form (EmailJS)
    ========================================================= */
 
 'use strict';
@@ -90,9 +89,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 
 // ── CONTACT FORM (EmailJS) ───────────────────────────────
-// If the EmailJS library is blocked (ad blocker, bad connection), skip it so the rest of the
-// site — lightbox, reviews strip — still works. The forms show their error message instead.
-if (typeof emailjs !== 'undefined') emailjs.init('b-wDLjf2ow3eMg5Um');
+emailjs.init('b-wDLjf2ow3eMg5Um');
 
 const contactForm    = document.getElementById('contactForm');
 const contactSubmit  = document.getElementById('contactSubmit');
@@ -302,86 +299,6 @@ lightbox.addEventListener('touchend', e => {
 }, { passive: true });
 
 
-// ── REVIEWS (reads reviews.js) ───────────────────────────
-// Add or hide reviews by editing reviews.js — nothing in this file needs to change.
-const reviewsList    = document.getElementById('reviewsList');
-const reviewsSummary = document.getElementById('reviewsSummary');
-const reviewsPrev    = document.getElementById('reviewsPrev');
-const reviewsNext    = document.getElementById('reviewsNext');
-
-const activeReviews = (window.REVIEWS || []).filter(r =>
-  r && r.active === true &&
-  typeof r.name === 'string' && r.name.trim() &&
-  typeof r.review === 'string' && r.review.trim() &&
-  Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5
-);
-
-const renderReview = r => {
-  const card = document.createElement('blockquote');
-  card.className = 'review-card';
-
-  const stars = document.createElement('div');
-  stars.className = 'review-card__stars';
-  stars.setAttribute('aria-label', `${r.rating} out of 5 stars`);
-  stars.textContent = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
-
-  const text = document.createElement('p');
-  text.className = 'review-card__text';
-  text.textContent = r.review.trim();
-
-  const author = document.createElement('footer');
-  author.className = 'review-card__author';
-  author.textContent = r.name.trim();
-
-  card.append(stars, text, author);
-  return card;
-};
-
-if (reviewsList && activeReviews.length) {
-  reviewsList.innerHTML = '';
-  activeReviews.forEach(r => reviewsList.appendChild(renderReview(r)));
-
-  const avg = activeReviews.reduce((total, r) => total + r.rating, 0) / activeReviews.length;
-  reviewsSummary.textContent =
-    `${avg.toFixed(1)} out of 5 · ${activeReviews.length} ${activeReviews.length === 1 ? 'review' : 'reviews'}`;
-
-  // Buttons move one card at a time to exact card positions, so they never
-  // fight the scroll-snap. The strip itself still swipes / shift-scrolls normally.
-  const cards = () => Array.from(reviewsList.querySelectorAll('.review-card'));
-
-  const updateArrows = () => {
-    const max = reviewsList.scrollWidth - reviewsList.clientWidth;
-    const overflow = max > 4;
-    reviewsPrev.hidden = !overflow;
-    reviewsNext.hidden = !overflow;
-    reviewsPrev.disabled = reviewsList.scrollLeft <= 4;
-    reviewsNext.disabled = reviewsList.scrollLeft >= max - 4;
-  };
-
-  const scrollByCard = dir => {
-    const list = cards();
-    const here = reviewsList.scrollLeft;
-    // index of the card currently at (or nearest to) the left edge
-    let current = 0;
-    list.forEach((c, i) => {
-      if (Math.abs(c.offsetLeft - list[0].offsetLeft - here) <
-          Math.abs(list[current].offsetLeft - list[0].offsetLeft - here)) current = i;
-    });
-    const target = list[Math.min(Math.max(current + dir, 0), list.length - 1)];
-    reviewsList.scrollTo({
-      left: target.offsetLeft - list[0].offsetLeft,
-      behavior: 'smooth'
-    });
-  };
-
-  reviewsPrev.addEventListener('click', () => scrollByCard(-1));
-  reviewsNext.addEventListener('click', () => scrollByCard(1));
-  reviewsList.addEventListener('scroll', updateArrows, { passive: true });
-  window.addEventListener('resize', updateArrows);
-  updateArrows();
-}
-
-
 // ── REVIEW FORM (EmailJS) ────────────────────────────────
 // Reviews are emailed to Jordan for approval; they are not published automatically.
 const reviewForm = document.getElementById('reviewForm');
@@ -449,3 +366,54 @@ if (reviewForm) {
     }
   });
 }
+
+
+// ── REVIEWS (rendered from reviews.js) ───────────────────
+// reviews.js should define a list of { name, review, rating, active }.
+// Entries with active: false are skipped. Text is inserted as plain text.
+(() => {
+  const grid = document.querySelector('.reviews__grid');
+  if (!grid) return;
+
+  let data = [];
+  try {
+    if (typeof REVIEWS !== 'undefined') data = REVIEWS;
+    else if (typeof reviews !== 'undefined') data = reviews;
+  } catch (err) { /* reviews.js missing or malformed */ }
+
+  if (!Array.isArray(data)) data = [];
+
+  const active = data.filter(r =>
+    r && r.active !== false && (r.review || r.text) && r.name
+  );
+
+  active.forEach(r => {
+    const rating = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
+
+    const card = document.createElement('blockquote');
+    card.className = 'review-card';
+
+    const stars = document.createElement('div');
+    stars.className = 'review-card__stars';
+    stars.setAttribute('aria-label', `${rating} out of 5 stars`);
+    stars.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+
+    const text = document.createElement('p');
+    text.className = 'review-card__text';
+    text.textContent = r.review || r.text;
+
+    const author = document.createElement('footer');
+    author.className = 'review-card__author';
+    author.textContent = r.name;
+
+    card.append(stars, text, author);
+    grid.appendChild(card);
+  });
+
+  const empty = document.querySelector('.review-empty');
+  if (empty) empty.hidden = active.length > 0;
+  if (active.length) grid.classList.add('reviews__grid--strip');
+  if (!active.length && data.length === 0) {
+    console.info('No active reviews found. Check that reviews.js loads and defines REVIEWS (or reviews).');
+  }
+})();
